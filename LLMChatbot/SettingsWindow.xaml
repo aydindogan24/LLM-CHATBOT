@@ -1,0 +1,74 @@
+<Window x:Class="LLMChatbot.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="⚙️ Ayarlar" 
+        Height="400" Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="API Ayarları" 
+                   FontSize="20" 
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="API Key:" 
+                       FontSize="14" 
+                       FontWeight="Bold"
+                       Margin="0,0,0,5"/>
+            <PasswordBox x:Name="ApiKeyPasswordBox" 
+                        PasswordChanged="ApiKeyPasswordBox_PasswordChanged"
+                        FontSize="12"
+                        Padding="10"
+                        Margin="0,0,0,20"/>
+
+            <TextBlock Text="API URL:" 
+                       FontSize="14" 
+                       FontWeight="Bold"
+                       Margin="0,0,0,5"/>
+            <TextBox x:Name="ApiUrlTextBox" 
+                     TextChanged="ApiUrlTextBox_TextChanged"
+                     FontSize="12"
+                     Padding="10"
+                     Margin="0,0,0,20"/>
+
+            <TextBlock Text="Not: OpenAI API kullanıyorsanız, API Key'inizi https://platform.openai.com/api-keys adresinden alabilirsiniz." 
+                       FontSize="11"
+                       Foreground="Gray"
+                       TextWrapping="Wrap"
+                       Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <Button Content="İptal" 
+                    Click="CancelButton_Click"
+                    Padding="15,8"
+                    Margin="5"
+                    Background="#CCCCCC"
+                    Foreground="Black"
+                    MinWidth="100"/>
+            <Button x:Name="SaveButton" 
+                    Content="Kaydet" 
+                    Click="SaveButton_Click"
+                    Padding="15,8"
+                    Margin="5"
+                    Background="#0078D4"
+                    Foreground="White"
+                    MinWidth="100"
+                    IsEnabled="False"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

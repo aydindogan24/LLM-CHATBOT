@@ -1,0 +1,172 @@
+﻿<Window x:Class="LLMChatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LLMChatbot"
+        mc:Ignorable="d"
+        Title="🤖 LLM Chatbot - AI Asistan" 
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    
+    <Window.Resources>
+        <!-- User Message Style -->
+        <Style x:Key="UserMessageStyle" TargetType="Border">
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="50,5,10,5"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        
+        <!-- Bot Message Style -->
+        <Style x:Key="BotMessageStyle" TargetType="Border">
+            <Setter Property="Background" Value="#E1E1E1"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="10,5,50,5"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        
+        <!-- Button Style -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#005A9E"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#CCCCCC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#0078D4" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="🤖" FontSize="28" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="LLM Chatbot" 
+                               FontSize="22" 
+                               FontWeight="Bold" 
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="SettingsButton" 
+                            Content="⚙️ Ayarlar" 
+                            Click="SettingsButton_Click"
+                            Padding="10,5"
+                            Margin="5,0"/>
+                    <Button x:Name="ClearButton" 
+                            Content="🗑️ Temizle" 
+                            Click="ClearButton_Click"
+                            Padding="10,5"
+                            Margin="5,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Chat Area -->
+        <ScrollViewer x:Name="ChatScrollViewer" 
+                      Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="10"
+                      Background="White">
+            <StackPanel x:Name="ChatPanel" Orientation="Vertical">
+                <!-- Welcome Message -->
+                <Border Style="{StaticResource BotMessageStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="👋" FontSize="20" Margin="0,0,10,0"/>
+                        <TextBlock TextWrapping="Wrap" TextAlignment="Left">
+                            <Run Text="Merhaba! Ben AI asistanınızım. Size nasıl yardımcı olabilirim?" 
+                                 FontSize="14" Foreground="#333"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" 
+                Background="#E0E0E0" 
+                Padding="10,5"
+                BorderBrush="#CCCCCC"
+                BorderThickness="0,1,0,0">
+            <TextBlock x:Name="StatusText" 
+                       Text="Hazır" 
+                       FontSize="11"
+                       Foreground="#666"/>
+        </Border>
+
+        <!-- Input Area -->
+        <Border Grid.Row="3" 
+                Background="White" 
+                Padding="15"
+                BorderBrush="#CCCCCC"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="MessageTextBox" 
+                         Grid.Column="0"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         FontSize="14"
+                         Padding="10"
+                         BorderBrush="#CCCCCC"
+                         BorderThickness="1"
+                         MinHeight="50"
+                         MaxHeight="150"
+                         KeyDown="MessageTextBox_KeyDown"
+                         VerticalContentAlignment="Top"
+                         Margin="0,0,10,0"/>
+
+                <Button x:Name="SendButton" 
+                        Grid.Column="1"
+                        Content="📤 Gönder"
+                        Click="SendButton_Click"
+                        MinWidth="100"
+                        Height="50"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
